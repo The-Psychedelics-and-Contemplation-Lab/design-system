@@ -100,7 +100,7 @@
 }
 .media-card__body { position: relative; z-index: 1; padding: var(--s-6); display: block; margin-top: 7rem; }
 .media-card__eyebrow, .media-card__title, .media-card__text { display: block; }
-.media-card__eyebrow { font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; opacity: 0.85; margin-bottom: var(--s-2); }
+.media-card__eyebrow { font-family: var(--label-font); font-size: var(--label-size); font-weight: var(--label-weight); font-variant-caps: all-small-caps; font-variant-numeric: lining-nums; letter-spacing: var(--label-tracking); line-height: 1.3; opacity: 0.9; margin-bottom: var(--s-2); }
 .media-card__title { font-family: var(--font-serif); font-weight: 600; font-size: var(--fs-h3); line-height: 1.2; color: #fff; }
 .media-card__text { font-family: var(--font-sans); font-size: var(--fs-small); line-height: 1.5; margin-top: var(--s-2); opacity: 0.9; max-width: 36ch; }
 .media-card--tall { aspect-ratio: 3 / 4; }
@@ -128,7 +128,7 @@ a.media-card.no-icon::after { content: "" !important; }
 
 /* --- Stat tiles ----------------------------------------------------------------------- */
 .stat { border-top: 2px solid var(--ink); padding-top: var(--s-3); }
-.stat__value { font-family: var(--font-serif); font-size: var(--fs-h2); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; }
+.stat__value { font-family: var(--font-serif); font-size: var(--fs-h2); font-weight: 580; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; font-variation-settings: "opsz" 48; }
 .stat__label { font-family: var(--font-sans); font-size: var(--fs-small); color: var(--ink-muted); margin-top: var(--s-2); }
 .stat--accent { border-color: var(--accent); }
 

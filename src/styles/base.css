@@ -20,6 +20,11 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   font-optical-sizing: auto;
+  /* Running text uses oldstyle proportional figures, which sit in the line
+     like lowercase letters; headings, tables, statistics and labels switch to
+     lining figures below. */
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-kerning: normal;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   text-align: left;
@@ -47,12 +52,24 @@ h1, h2, h3, h4 {
   letter-spacing: -0.005em;
   color: var(--ink);
   text-wrap: balance;
+  font-variant-numeric: lining-nums proportional-nums;
 }
-h1, .display { font-size: var(--fs-display); letter-spacing: -0.015em; }
-h2 { font-size: var(--fs-h2); }
+/* Display headings use Source Serif's largest optical size: finer hairlines,
+   tighter spacing and more contrast than the text cut the browser would pick,
+   with the weight eased back so the large sizes don't turn heavy. */
+h1, .display { font-size: var(--fs-display); letter-spacing: -0.02em; font-weight: 560; font-variation-settings: "opsz" 60; }
+h2 { font-size: var(--fs-h2); font-weight: 580; letter-spacing: -0.01em; font-variation-settings: "opsz" 48; }
 h3 { font-size: var(--fs-h3); }
 h4 { font-size: var(--fs-h4); }
 h5, h6 { font-family: var(--font-sans); font-size: var(--fs-ui); font-weight: 600; }
+
+/* Paragraphs: no one-word last lines, and hyphenation (in the page's language)
+   to even out the ragged right edge of the reading column. */
+.prose p, .prose li, .lead { text-wrap: pretty; }
+.prose p, .prose li { hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 7 3 3; }
+
+/* True small caps, for labels and for acronyms in running text (<abbr>, .sc) */
+.sc, .smallcaps { font-variant-caps: all-small-caps; letter-spacing: 0.04em; font-variant-numeric: lining-nums; }
 
 .prose > * + * { margin-top: var(--s-4); }
 .prose > h2 { margin-top: var(--s-12); }
@@ -79,11 +96,14 @@ h5, h6 { font-family: var(--font-sans); font-size: var(--fs-ui); font-weight: 60
 .prose .lead, .lead { font-size: var(--fs-h3); line-height: 1.45; color: var(--ink-muted); font-weight: 400; }
 
 .eyebrow {
-  font-family: var(--font-sans);
-  font-size: var(--fs-eyebrow);
-  font-weight: 600;
-  letter-spacing: var(--ls-eyebrow);
-  text-transform: uppercase;
+  font-family: var(--label-font);
+  font-size: var(--label-size);
+  font-weight: var(--label-weight);
+  line-height: 1.3;
+  font-variant-caps: all-small-caps;
+  font-variant-numeric: lining-nums;
+  letter-spacing: var(--label-tracking);
+  text-transform: none;
   color: var(--accent);
 }
 .eyebrow + h1, .eyebrow + h2, .eyebrow + h3 { margin-top: var(--s-3); }
@@ -168,6 +188,7 @@ a.no-icon::after, .logo-lockup a::after, .site-nav a::after, .btn::after { conte
 
 /* --- Chips / badges ------------------------------------------------------- */
 .chip {
+  font-variant-numeric: lining-nums tabular-nums;
   display: inline-flex; align-items: center; gap: var(--s-1);
   padding: 3px 10px;
   font-family: var(--font-sans); font-size: var(--fs-eyebrow); font-weight: 600; line-height: 1.4;
@@ -195,7 +216,8 @@ thead th {
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover td { background: color-mix(in srgb, var(--accent) 4%, transparent); }
 th[scope="row"] { font-weight: 600; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.num, th.num { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+table { font-variant-numeric: lining-nums tabular-nums; }
 
 /* --- Forms (minimal — no participant / health-data forms are ever built) -- */
 input[type="text"], input[type="search"], input[type="email"], select, textarea {

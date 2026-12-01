@@ -1,7 +1,10 @@
 /* Self-hosted variable fonts (SIL Open Font License 1.1).
    Source Serif 4 — Adobe. Inter — Rasmus Andersson.
-   Only the Latin + Latin-Extended subsets are shipped (FR/EN coverage),
-   ~660 KB in total, cached for a year by GitHub Pages. Falls back to
+   Only the Latin + Latin-Extended subsets are shipped (FR/EN coverage).
+   Source Serif 4 is subset from Adobe's release 4.005 with its typographic
+   features kept: true small caps (smcp, c2sc), oldstyle and lining figures
+   (onum, lnum), tabular figures (tnum), case-sensitive forms, fractions and
+   superiors — see typography in base.css. Cached for a year by GitHub Pages. Falls back to
    Georgia / system-ui until the files arrive (font-display: swap). */
 
 @font-face {

@@ -38,7 +38,15 @@
 
   --lh-body: 1.65;
   --lh-tight: 1.2;
-  --ls-eyebrow: 0.0875rem;                   /* 1.4 px */
+  --ls-eyebrow: 0.0875rem;                   /* 1.4 px — Inter capitals in dense UI only */
+
+  /* Labels (eyebrows, section marks, card kickers) are set in the text face's
+     true small caps, letterspaced 6 % as small caps should be — not in tracked
+     sans-serif capitals. */
+  --label-font: var(--font-serif);
+  --label-size: var(--fs-body);
+  --label-weight: 500;
+  --label-tracking: 0.06em;
 
   /* --- Spacing (4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96) ----------------- */
   --s-1: 0.25rem;
